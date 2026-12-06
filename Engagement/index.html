@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engagement Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="no-text-shadow">
+  <!-- Dynamic Photo Backgrounds (Split Single Pics -> Couple Pic) -->
+  <div id="bgBackdrop" class="bg-backdrop" aria-hidden="true">
+    <div id="bgSplitLayer" class="bg-split-layer">
+      <div class="bg-single-panel bg-single-bride">
+        <img id="brideBgImg" src="images/bride.jpg" alt="" />
+      </div>
+      <div class="bg-single-panel bg-single-groom">
+        <img id="groomBgImg" src="images/groom.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="bgCoupleLayer" class="bg-couple-layer">
+      <img id="coupleBgImg" src="images/couple.jpg" alt="" />
+    </div>
+
+    <!-- Subtle Pastel Petals -->
+    <div id="petalLayer" class="petal-layer"></div>
+  </div>
+
+  <!-- Subtle template editor trigger -->
+  <button
+    type="button"
+    id="openEditorBtn"
+    class="edit-trigger"
+    title="Edit invitation template"
+    aria-label="Edit invitation template"
+  >
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+    <span>Edit Template</span>
+  </button>
+
+  <main class="stage">
+    <!-- STAGE 1: Initial Postcard with Two Rings on Opposite Corners -->
+    <section id="postcardStage" class="postcard-stage" aria-label="Engagement Postcard" aria-hidden="false">
+      <div
+        id="postcardWrapper"
+        class="postcard-wrapper"
+        role="button"
+        tabindex="0"
+        aria-label="Click the postcard to bring the rings together and open the engagement invitation"
+      >
+        <!-- Simple Postcard Symbol -->
+        <div class="postcard-card">
+          <div class="postcard-inner">
+            <div class="postcard-top">
+              <span class="postcard-tag" data-field="postcardLabel">Engagement Invitation</span>
+              <div class="postcard-stamp" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 21s-6.5-4.35-8.5-8.36C1.8 9.24 3.9 5.5 7.4 5.5c2 0 3.6 1.05 4.6 2.55 1-1.5 2.6-2.55 4.6-2.55 3.5 0 5.6 3.74 3.9 7.14C18.5 16.65 12 21 12 21z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="postcard-body" aria-hidden="true">
+              <div class="postcard-left-mark">
+                <span class="monogram-line">Save the Date</span>
+              </div>
+              <div class="postcard-divider"></div>
+              <div class="postcard-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="postcard-hint">
+              <span>Click the postcard to open</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glow burst when rings meet -->
+        <div class="union-glow" aria-hidden="true"></div>
+
+        <!-- Ring 1: Top-Left Corner (Bride Side) -->
+        <div class="ring ring--left" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldLeft" x1="12" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F2D9A6" />
+                <stop offset="50%" stop-color="#C69449" />
+                <stop offset="100%" stop-color="#E7C688" />
+              </linearGradient>
+            </defs>
+            <polygon points="40,8 48,17 40,24 32,17" fill="#FFFDF9" stroke="#B88740" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="40" cy="45" r="21" stroke="url(#goldLeft)" stroke-width="5.5" />
+          </svg>
+        </div>
+
+        <!-- Ring 2: Bottom-Right Opposite Corner (Groom Side) -->
+        <div class="ring ring--right" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldRight" x1="68" y1="12" x2="12" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EED3A0" />
+                <stop offset="50%" stop-color="#B2803A" />
+                <stop offset="100%" stop-color="#F3DCB1" />
+              </linearGradient>
+            </defs>
+            <circle cx="40" cy="45" r="21" stroke="url(#goldRight)" stroke-width="5.5" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Single-Page Engagement Invitation -->
+    <section id="invitationStage" class="invitation-stage" aria-label="Engagement Invitation Details" aria-hidden="true">
+      <article class="invitation-card">
+        <!-- Interlocked Rings Emblem at Top -->
+        <div class="united-rings-emblem reveal-item" aria-hidden="true">
+          <svg viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="44,4 50,11 44,16 38,11" fill="#FFFDF9" stroke="#B88740" stroke-width="1.5" stroke-linejoin="round" />
+            <circle cx="44" cy="39" r="21" stroke="#C69449" stroke-width="4.5" />
+            <circle cx="76" cy="39" r="21" stroke="#B2803A" stroke-width="4.5" />
+          </svg>
+        </div>
+
+        <p class="inv-subtitle reveal-item" data-field="subtitle">Together with their families</p>
+
+        <h1 class="inv-names reveal-item">
+          <span class="couple-name" data-field="brideName">Meghana Suthraye</span>
+          <span class="ampersand" aria-hidden="true">&amp;</span>
+          <span class="couple-name" data-field="groomName">Mohan Tadiparthi</span>
+        </h1>
+
+        <p class="inv-title reveal-item" data-field="title">Are Getting Engaged</p>
+
+        <div class="countdown-wrap reveal-item">
+          <span id="countdownBadge" class="countdown-badge" hidden></span>
+        </div>
+
+        <div class="inv-divider reveal-item" aria-hidden="true">
+          <span></span>
+          <i class="dot"></i>
+          <span></span>
+        </div>
+
+        <p class="inv-message reveal-item" data-field="message">
+          With joyful hearts, we invite you to celebrate the beginning of our forever with love, laughter, and blessings.
+        </p>
+
+        <!-- Editable Date & Venue Details Grid -->
+        <div class="details-grid reveal-item">
+          <div class="detail-box detail-date">
+            <span class="detail-label">When</span>
+            <p class="detail-primary" data-field="date">Saturday, 2nd January 2027</p>
+            <p class="detail-secondary" data-field="time">11 Onwards</p>
+          </div>
+
+          <div class="detail-box detail-venue">
+            <span class="detail-label">Where</span>
+            <p class="detail-primary" data-field="venueName">KGF Convention Hall</p>
+            <p class="detail-secondary" data-field="venueAddress">Hyderabad</p>
+            <a
+              id="mapLink"
+              class="map-link"
+              href="https://maps.app.goo.gl/3nd58kuFUKPZwA8P6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <p id="rsvpNote" class="inv-rsvp reveal-item" data-field="rsvpNote"></p>
+
+        <div class="inv-actions reveal-item">
+          <button type="button" id="replayBtn" class="replay-btn">
+            Replay Postcard
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Live Editable Template Drawer -->
+  <aside id="editorDrawer" class="editor-drawer" aria-hidden="true" aria-label="Edit Invitation Template">
+    <div class="editor-panel">
+      <div class="editor-header">
+        <h2>Edit Invitation Details</h2>
+        <button type="button" id="closeEditorBtn" class="close-btn" aria-label="Close editor">&times;</button>
+      </div>
+      <p class="editor-note">
+        Update the fields below to preview immediately. To keep changes permanently for everyone, click <strong>Copy config.js</strong> and paste into <code>config.js</code>.
+      </p>
+
+      <form id="templateForm" class="editor-form">
+        <div class="form-row">
+          <label for="inputBride">Bride Name</label>
+          <input id="inputBride" name="brideName" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="inputGroom">Groom Name</label>
+          <input id="inputGroom" name="groomName" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="inputDate">Engagement Date Text</label>
+          <input id="inputDate" name="date" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="inputCountdown">Countdown Target Date</label>
+          <input id="inputCountdown" name="countdownDate" type="date" />
+        </div>
+        <div class="form-row">
+          <label for="inputTime">Time</label>
+          <input id="inputTime" name="time" type="text" />
+        </div>
+        <div class="form-row">
+          <label for="inputVenueName">Venue Name</label>
+          <input id="inputVenueName" name="venueName" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="inputVenueAddress">Venue City / Address</label>
+          <input id="inputVenueAddress" name="venueAddress" type="text" />
+        </div>
+        <div class="form-row">
+          <label for="inputMapUrl">Google Maps URL</label>
+          <input id="inputMapUrl" name="mapUrl" type="url" placeholder="https://maps.app.goo.gl/..." />
+        </div>
+        <div class="form-row">
+          <label for="inputBlur">Background Blur (<span id="blurRangeLabel">4px</span>)</label>
+          <input id="inputBlur" name="bgBlurPx" type="range" min="0" max="10" step="0.5" />
+        </div>
+        <div class="form-row">
+          <label for="inputSubtitle">Header Line</label>
+          <input id="inputSubtitle" name="subtitle" type="text" />
+        </div>
+        <div class="form-row">
+          <label for="inputTitle">Announcement Title</label>
+          <input id="inputTitle" name="title" type="text" />
+        </div>
+        <div class="form-row">
+          <label for="inputMessage">Invitation Message</label>
+          <textarea id="inputMessage" name="message" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="inputRsvp">RSVP / Footer Note (optional)</label>
+          <input id="inputRsvp" name="rsvpNote" type="text" />
+        </div>
+        <div class="form-row">
+          <label for="inputPostcardLabel">Postcard Cover Label</label>
+          <input id="inputPostcardLabel" name="postcardLabel" type="text" />
+        </div>
+
+        <div class="editor-actions">
+          <button type="submit" class="btn-primary">Apply Preview</button>
+          <button type="button" id="copyConfigBtn" class="btn-secondary">Copy config.js</button>
+          <button type="button" id="resetTemplateBtn" class="btn-ghost">Reset</button>
+        </div>
+        <p id="editorFeedback" class="editor-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </aside>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
