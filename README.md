@@ -12,7 +12,7 @@ Open `http://localhost:8000` locally, or `http://<your-local-ip>:8000` on other 
 
 ## Deploy to GitHub Pages (Free URL)
 
-This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which deploys the `Engagement/` folder to GitHub Pages on every push to `main`.
+This repository includes [`.github/workflows/jekyll-gh-pages.yml`](.github/workflows/jekyll-gh-pages.yml), which deploys the `Engagement/` folder to GitHub Pages on every push to `main`.
 
 ### One-time GitHub setup
 1. Push your changes to the `main` branch on GitHub (`kapil-suthraye/memo-engagement`).
