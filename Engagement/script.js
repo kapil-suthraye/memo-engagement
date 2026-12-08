@@ -219,6 +219,66 @@
     document.documentElement.style.setProperty("--bg-blur", `${clamped}px`);
   }
 
+  function alignSinglePhoto(imgEl, natW, natH, focalX, focalY, zoom, targetX, targetY) {
+    const panel = imgEl ? imgEl.parentElement : null;
+    if (!panel) return;
+    const rect = panel.getBoundingClientRect();
+    const panelW = rect.width;
+    const panelH = rect.height;
+    if (panelW <= 0 || panelH <= 0 || natW <= 0 || natH <= 0) return;
+
+    const cover = Math.max(panelW / natW, panelH / natH);
+    const dispW = natW * cover * zoom;
+    const dispH = natH * cover * zoom;
+    const rawLeft = targetX * panelW - focalX * dispW;
+    const rawTop = targetY * panelH - focalY * dispH;
+    const left = Math.max(panelW - dispW, Math.min(0, rawLeft));
+    const top = Math.max(panelH - dispH, Math.min(0, rawTop));
+
+    imgEl.style.inset = "auto";
+    imgEl.style.objectFit = "fill";
+    imgEl.style.width = `${dispW}px`;
+    imgEl.style.height = `${dispH}px`;
+    imgEl.style.left = `${left}px`;
+    imgEl.style.top = `${top}px`;
+  }
+
+  function alignSplitFaces() {
+    if (!brideBgImg || !groomBgImg) return;
+    const bridePanel = brideBgImg.parentElement;
+    const groomPanel = groomBgImg.parentElement;
+    if (!bridePanel || !groomPanel) return;
+
+    const bRect = bridePanel.getBoundingClientRect();
+    const gRect = groomPanel.getBoundingClientRect();
+    if (bRect.width <= 0 || bRect.height <= 0 || gRect.width <= 0 || gRect.height <= 0) return;
+
+    const bNatW = brideBgImg.naturalWidth || 571;
+    const bNatH = brideBgImg.naturalHeight || 1024;
+    const gNatW = groomBgImg.naturalWidth || 764;
+    const gNatH = groomBgImg.naturalHeight || 1024;
+
+    const brideFocalX = 0.47;
+    const brideFocalY = 0.35;
+    const brideHeadFrac = 0.08;
+
+    const groomFocalX = 0.49;
+    const groomFocalY = 0.455;
+    const groomHeadFrac = 0.13;
+
+    const targetEyeY = 0.30;
+    const minGroomZoom = Math.max(1.27, (1 - targetEyeY) / (1 - groomFocalY));
+    const groomZoom = minGroomZoom;
+
+    const bCover = Math.max(bRect.width / bNatW, bRect.height / bNatH);
+    const gCover = Math.max(gRect.width / gNatW, gRect.height / gNatH);
+    const groomHeadPx = groomHeadFrac * gNatH * gCover * groomZoom;
+    const brideZoom = Math.min(2.8, groomHeadPx / (brideHeadFrac * bNatH * bCover));
+
+    alignSinglePhoto(brideBgImg, bNatW, bNatH, brideFocalX, brideFocalY, brideZoom, 0.50, targetEyeY);
+    alignSinglePhoto(groomBgImg, gNatW, gNatH, groomFocalX, groomFocalY, groomZoom, 0.50, targetEyeY);
+  }
+
   function createNameMarkup(fullName, roleClass) {
     const wrapper = document.createElement("span");
     wrapper.className = "couple-name";
@@ -291,6 +351,7 @@
     if (data.groomPhoto) groomBgImg.src = data.groomPhoto;
     if (data.couplePhoto) coupleBgImg.src = data.couplePhoto;
 
+    alignSplitFaces();
     applyBlur(data.bgBlurPx);
     updateCountdown(data.countdownDate, data.time);
     updateCalendarActions(data);
@@ -909,7 +970,11 @@
     }
   });
 
+  if (brideBgImg) brideBgImg.addEventListener("load", alignSplitFaces);
+  if (groomBgImg) groomBgImg.addEventListener("load", alignSplitFaces);
+
   window.addEventListener("resize", () => {
+    alignSplitFaces();
     if (!isScratched && !isAnimating) {
       initScratchCanvas();
     }
