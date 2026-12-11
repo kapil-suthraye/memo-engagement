@@ -16,8 +16,8 @@ window.INVITATION_CONFIG = {
   time: "11:30 AM Onwards",
 
   // Venue Details & Google Maps Link
-  venueName: "KGF Convention Hall",
-  venueAddress: "Hyderabad",
+  venueName: "KGF Banquets",
+  venueAddress: "Bachupally, Hyderabad",
   mapUrl: "https://maps.app.goo.gl/3nd58kuFUKPZwA8P6",
 
   // Background Photos & Optimal Blur (px)

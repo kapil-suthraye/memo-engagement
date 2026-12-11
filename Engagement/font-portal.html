@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital 'M' Font Portal — Engagement Invitation</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-cream: #fdfaf7;
+      --card-surface: rgba(255, 253, 250, 0.94);
+      --card-border: #e6d5cd;
+      --ink-primary: #3a1c28;
+      --ink-secondary: #593944;
+      --ink-berry: #7b2d43;
+      --ink-accent: #9e3b52;
+      --accent-gold: #c69449;
+      --accent-gold-deep: #b2803a;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow-soft: 0 14px 36px rgba(96, 72, 78, 0.08), 0 3px 10px rgba(96, 72, 78, 0.04);
+      --m-size: 3.4rem;
+      --m-track: 0.02em;
+      --custom-ink-bg: linear-gradient(155deg, #7b2d43 0%, #b83b5e 52%, #c69449 100%);
+      --custom-ink-solid: #7b2d43;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(247, 220, 224, 0.55), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(250, 230, 216, 0.6), transparent 42%),
+        var(--bg-cream);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .portal-shell {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Main Split Workspace (Portal + Live Website Iframe) */
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .workspace-layout.has-preview {
+        grid-template-columns: minmax(0, 1fr) clamp(340px, 38vw, 430px);
+      }
+    }
+
+    .live-preview-pane {
+      background: rgba(255, 253, 250, 0.96);
+      border: 1.5px solid rgba(198, 148, 73, 0.55);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 860px) {
+      .live-preview-pane {
+        position: sticky;
+        top: 14px;
+      }
+    }
+
+    .live-preview-pane[hidden] {
+      display: none;
+    }
+
+    .live-pane-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 8px;
+    }
+
+    .live-pane-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-berry);
+    }
+
+    .live-font-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      background: rgba(123, 45, 67, 0.1);
+      color: var(--ink-berry);
+    }
+
+    .live-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .live-stage-btn {
+      flex: 1 1 auto;
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: #fff;
+      color: var(--ink-secondary);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .live-stage-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--ink-primary);
+    }
+
+    .live-stage-btn[aria-pressed="true"] {
+      background: var(--ink-berry);
+      border-color: var(--ink-berry);
+      color: #fff;
+    }
+
+    .iframe-frame-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: #fdfaf7;
+      height: min(690px, calc(100vh - 155px));
+      min-height: 460px;
+    }
+
+    .site-preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Header */
+    .portal-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .portal-eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-berry);
+    }
+
+    .portal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .portal-subtitle {
+      margin: 8px auto 0;
+      max-width: 720px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Control Panel */
+    .controls-panel {
+      background: rgba(255, 253, 250, 0.96);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 155px;
+      flex: 1 1 180px;
+    }
+
+    .field--compact {
+      flex: 0 1 165px;
+      min-width: 145px;
+    }
+
+    .field--wide {
+      flex: 1 1 240px;
+    }
+
+    .field label,
+    .field-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: #fff;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--ink-berry);
+      cursor: pointer;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .seg-btn {
+      flex: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--card-border);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink-berry);
+      color: #fff;
+    }
+
+    /* Color Chooser Bar */
+    .color-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(230, 213, 205, 0.7);
+    }
+
+    .color-pickers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .picker-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 6px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .picker-chip input[type="color"] {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 50%;
+      background: none;
+      cursor: pointer;
+    }
+
+    .picker-chip input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .picker-chip input[type="color"]::-webkit-color-swatch {
+      border: 0;
+      border-radius: 50%;
+    }
+
+    .picker-chip[hidden] {
+      display: none;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(58, 28, 40, 0.22);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-btn[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px var(--ink-berry);
+      transform: scale(1.1);
+    }
+
+    .field input:focus-visible,
+    .field select:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink-berry);
+      outline-offset: 2px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(230, 213, 205, 0.7);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: #fff;
+      color: var(--ink-secondary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--ink-primary);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #7b2d43 0%, #b83b5e 65%, #c69449 100%);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(123, 45, 67, 0.22);
+    }
+
+    .font-status {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .offline-banner {
+      background: rgba(198, 148, 73, 0.14);
+      border: 1px solid rgba(198, 148, 73, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+    }
+
+    .offline-banner[hidden] {
+      display: none;
+    }
+
+    /* Prompt Output Drawer */
+    .prompt-drawer {
+      background: linear-gradient(135deg, rgba(255, 253, 250, 0.98), rgba(250, 240, 236, 0.95));
+      border: 1.5px solid var(--ink-berry);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 10px;
+    }
+
+    .prompt-drawer[hidden] {
+      display: none;
+    }
+
+    .prompt-drawer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prompt-drawer-head h2 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-berry);
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 126px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: #fff;
+      color: var(--ink-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    /* Compare Tray */
+    .compare-tray {
+      background: linear-gradient(135deg, rgba(255, 250, 245, 0.96), rgba(252, 240, 242, 0.92));
+      border: 1px solid rgba(198, 148, 73, 0.45);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .compare-tray[hidden] {
+      display: none;
+    }
+
+    .compare-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .compare-head h2 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-berry);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    /* Font Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .font-card {
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .font-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(198, 148, 73, 0.72);
+    }
+
+    .font-card.is-pinned {
+      border-color: var(--ink-berry);
+      box-shadow: 0 0 0 2px rgba(123, 45, 67, 0.14), var(--shadow-soft);
+    }
+
+    .font-card.is-previewing {
+      border-color: var(--accent-gold-deep);
+      box-shadow: 0 0 0 2.5px rgba(198, 148, 73, 0.48), var(--shadow-soft);
+    }
+
+    .preview-live-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(198, 148, 73, 0.5);
+      background: rgba(198, 148, 73, 0.1);
+      color: var(--accent-gold-deep);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preview-live-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #c69449, #b2803a);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .font-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .font-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(198, 148, 73, 0.15);
+      color: var(--accent-gold-deep);
+    }
+
+    .badge--current {
+      background: rgba(123, 45, 67, 0.12);
+      color: var(--ink-berry);
+    }
+
+    .badge--sc {
+      background: rgba(46, 107, 70, 0.12);
+      color: #2e6b46;
+    }
+
+    .badge--modern {
+      background: rgba(31, 53, 94, 0.11);
+      color: #1f355e;
+    }
+
+    .font-note {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .pin-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--card-border);
+      background: #fff;
+      color: var(--ink-secondary);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pin-btn[aria-pressed="true"] {
+      background: var(--ink-berry);
+      border-color: var(--ink-berry);
+      color: #fff;
+    }
+
+    /* Scratch Card Preview Box */
+    .scratch-preview {
+      position: relative;
+      border-radius: 14px;
+      padding: 10px;
+      background: linear-gradient(145deg, #fffdf9, #fbf2eb);
+      border: 1px solid rgba(198, 148, 73, 0.42);
+    }
+
+    .scratch-inner {
+      position: relative;
+      border: 1px dashed rgba(198, 148, 73, 0.5);
+      border-radius: 10px;
+      padding: 16px 12px 12px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+      background: radial-gradient(
+        circle at center,
+        rgba(252, 232, 236, 0.62) 0%,
+        rgba(255, 252, 248, 0.96) 76%
+      );
+    }
+
+    .scratch-tag {
+      position: absolute;
+      top: 7px;
+      left: 10px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(123, 45, 67, 0.65);
+    }
+
+    .foil-btn {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      z-index: 4;
+      border: 1px solid rgba(198, 148, 73, 0.55);
+      background: rgba(255, 253, 250, 0.9);
+      color: var(--ink-berry);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .foil-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background:
+        repeating-linear-gradient(
+          -35deg,
+          rgba(255, 255, 255, 0.12) 0px,
+          rgba(255, 255, 255, 0.12) 6px,
+          transparent 6px,
+          transparent 14px
+        ),
+        linear-gradient(135deg, #e7c6b8 0%, #d49d88 38%, #f1d9c6 68%, #c98f7a 100%);
+      color: #5b2e38;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      cursor: pointer;
+    }
+
+    .scratch-inner.is-scratched .foil-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    .monogram-pair {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      line-height: 1.1;
+    }
+
+    .m-glyph {
+      display: inline-block;
+      font-size: var(--m-size, 3.4rem);
+      letter-spacing: var(--m-track, 0em);
+      line-height: 1.05;
+      padding: 0.08em 0.12em;
+    }
+
+    .ink-gradient {
+      color: var(--custom-ink-solid);
+      background: var(--custom-ink-bg);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ink-solid {
+      color: var(--custom-ink-solid);
+    }
+
+    .ink-default-rest {
+      color: var(--ink-primary);
+    }
+
+    .heart-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--custom-ink-solid);
+      flex-shrink: 0;
+    }
+
+    .scratch-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-berry);
+    }
+
+    /* Invitation Names Preview */
+    .names-preview {
+      border-radius: 14px;
+      padding: 16px 14px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(230, 213, 205, 0.9);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .names-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      opacity: 0.72;
+    }
+
+    .name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.28em;
+      line-height: 1.18;
+    }
+
+    .couple-name {
+      display: inline;
+      letter-spacing: var(--m-track, 0.02em);
+    }
+
+    .name-initial {
+      display: inline;
+      font-size: calc(var(--m-size, 3.4rem) * 0.78);
+      line-height: 1.02;
+      padding-right: 0.02em;
+    }
+
+    .name-rest {
+      display: inline;
+      font-size: 1.55rem;
+      line-height: 1.12;
+    }
+
+    .name-rest--serif {
+      font-family: var(--font-serif);
+      font-weight: 600;
+    }
+
+    .compare-card-names {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .compare-card-names .name-initial {
+      font-size: 1.45rem;
+    }
+
+    .compare-card-names .name-rest {
+      font-size: 1.02rem;
+    }
+
+    .is-uppercase {
+      text-transform: uppercase;
+    }
+
+    .amp {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--ink-accent);
+    }
+
+    /* Card Footer */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .copy-btn {
+      flex: 1;
+      border: 1px solid rgba(123, 45, 67, 0.25);
+      background: rgba(123, 45, 67, 0.06);
+      color: var(--ink-berry);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--ink-berry);
+      color: #fff;
+    }
+
+    .specimen-link {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-gold-deep);
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+
+    .specimen-link:hover {
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(58, 28, 40, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <header class="portal-header">
+      <p class="portal-eyebrow">Engagement Typography Studio</p>
+      <h1 class="portal-title">Capital &lsquo;M&rsquo; &amp; Couple Name Font Portal</h1>
+      <p class="portal-subtitle">
+        Compare <strong>25 capital fonts</strong> live on your <strong>scratch card reveal</strong> and
+        <strong>bride &amp; groom names</strong>. Switch between applying the font to <strong>just &lsquo;M&rsquo;</strong> or the <strong>whole name</strong>, and customize your ink colors.
+      </p>
+    </header>
+
+    <section class="controls-panel" aria-label="Font preview controls">
+      <div class="controls-row">
+        <div class="field">
+          <label for="brideInput">Bride Name</label>
+          <input id="brideInput" type="text" value="Meghana Suthraye" />
+        </div>
+        <div class="field">
+          <label for="groomInput">Groom Name</label>
+          <input id="groomInput" type="text" value="Mohan Tadiparthi" />
+        </div>
+        <div class="field field--wide">
+          <span class="field-label">Apply Font To</span>
+          <div class="segmented" role="group" aria-label="Apply font to M only or whole name">
+            <button class="seg-btn" type="button" data-font-scope="m-only" aria-pressed="false">Just &lsquo;M&rsquo; Initial</button>
+            <button class="seg-btn" type="button" data-font-scope="whole-name" aria-pressed="true">Whole Name</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Name Case</span>
+          <div class="segmented" role="group" aria-label="Name letter casing">
+            <button class="seg-btn" type="button" data-case-mode="upper" aria-pressed="true">ALL CAPS</button>
+            <button class="seg-btn" type="button" data-case-mode="title" aria-pressed="false">Title Case</button>
+          </div>
+        </div>
+        <div class="field field--compact">
+          <label for="weightSelect">Weight</label>
+          <select id="weightSelect">
+            <option value="400">Regular (400)</option>
+            <option value="600" selected>SemiBold (600)</option>
+            <option value="700">Bold (700)</option>
+          </select>
+        </div>
+        <div class="field field--compact">
+          <label for="sizeRange">M Size: <span id="sizeReadout">3.4</span>rem</label>
+          <input id="sizeRange" type="range" min="2.4" max="4.8" step="0.1" value="3.4" />
+        </div>
+        <div class="field field--compact">
+          <label for="trackRange">Spacing: <span id="trackReadout">0.02</span>em</label>
+          <input id="trackRange" type="range" min="-0.02" max="0.18" step="0.01" value="0.02" />
+        </div>
+      </div>
+
+      <!-- Color Chooser Row -->
+      <div class="color-row">
+        <div class="field field--compact" style="flex:0 1 175px;">
+          <label for="colorModeSelect">Color Style</label>
+          <select id="colorModeSelect">
+            <option value="gradient" selected>2-Color Gradient</option>
+            <option value="solid">Solid Color</option>
+          </select>
+        </div>
+
+        <div class="field field--compact" style="flex:0 1 180px;">
+          <label for="colorScopeSelect">Apply Color To</label>
+          <select id="colorScopeSelect">
+            <option value="m-only" selected>Just &lsquo;M&rsquo; Initials</option>
+            <option value="whole-name">Whole Name</option>
+          </select>
+        </div>
+
+        <div class="color-pickers">
+          <label class="picker-chip" id="color1Chip">
+            <input type="color" id="color1Input" value="#7b2d43" aria-label="Primary color" />
+            <span id="color1Label">Color 1</span>
+          </label>
+          <label class="picker-chip" id="color2Chip">
+            <input type="color" id="color2Input" value="#c69449" aria-label="Gradient end color" />
+            <span>Color 2</span>
+          </label>
+        </div>
+
+        <div class="swatches" role="group" aria-label="Quick color presets">
+          <span class="field-label" style="margin-right:4px;">Presets:</span>
+          <button class="swatch-btn" type="button" data-preset="berry-gold" aria-pressed="true" title="Berry to Gold Gradient" style="background:linear-gradient(135deg,#7b2d43,#c69449);"></button>
+          <button class="swatch-btn" type="button" data-preset="deep-berry" aria-pressed="false" title="Deep Berry" style="background:#7b2d43;"></button>
+          <button class="swatch-btn" type="button" data-preset="antique-gold" aria-pressed="false" title="Antique Gold" style="background:#b2803a;"></button>
+          <button class="swatch-btn" type="button" data-preset="rose-gold" aria-pressed="false" title="Rose Gold Gradient" style="background:linear-gradient(135deg,#b76e79,#e6be9a);"></button>
+          <button class="swatch-btn" type="button" data-preset="emerald-gold" aria-pressed="false" title="Emerald to Gold" style="background:linear-gradient(135deg,#245c3c,#c69449);"></button>
+          <button class="swatch-btn" type="button" data-preset="royal-navy" aria-pressed="false" title="Royal Navy" style="background:#1f355e;"></button>
+          <button class="swatch-btn" type="button" data-preset="plum-wine" aria-pressed="false" title="Plum Wine" style="background:#3a1c28;"></button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group" role="group" aria-label="Filter fonts by category">
+          <button class="pill-btn" type="button" data-filter="all" aria-pressed="true">All Fonts (25)</button>
+          <button class="pill-btn" type="button" data-filter="allcaps" aria-pressed="false">All-Caps / Small-Caps (10)</button>
+          <button class="pill-btn" type="button" data-filter="display" aria-pressed="false">Display Serifs (12)</button>
+          <button class="pill-btn" type="button" data-filter="modern" aria-pressed="false">Modern / Deco (2)</button>
+          <button class="pill-btn" type="button" data-filter="current" aria-pressed="false">Current Baseline</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button class="pill-btn" type="button" id="togglePreviewBtn" aria-pressed="true">Live Website Preview: ON</button>
+          <button class="pill-btn" type="button" id="toggleAllFoilBtn">Cover All Scratch Cards</button>
+          <span class="font-status" id="fontLoadStatus">Loading 25 fonts…</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="offline-banner" id="offlineBanner" hidden>
+      <span>Some fonts are still loading or failed to load. Try refreshing the page.</span>
+    </div>
+
+    <section class="prompt-drawer" id="promptDrawer" hidden aria-label="Generated prompt for assistant">
+      <div class="prompt-drawer-head">
+        <h2>Ready-to-Send Prompt (<span id="promptFontLabel"></span>)</h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="pill-btn" type="button" id="copyDrawerPromptBtn" aria-pressed="true">Copy Prompt</button>
+          <button class="pill-btn" type="button" id="closeDrawerBtn">Close</button>
+        </div>
+      </div>
+      <textarea class="prompt-textarea" id="promptTextarea" readonly aria-label="Generated prompt text"></textarea>
+    </section>
+
+    <div class="workspace-layout has-preview" id="workspaceLayout">
+      <div class="portal-main-col">
+        <section class="compare-tray" id="compareTray" hidden aria-label="Pinned font comparison">
+          <div class="compare-head">
+            <h2>Pinned Favorites (<span id="pinnedCount">0</span>)</h2>
+            <button class="pill-btn" type="button" id="clearPinsBtn">Clear Pins</button>
+          </div>
+          <div class="compare-grid" id="compareGrid"></div>
+        </section>
+
+        <main class="cards-grid" id="cardsGrid"></main>
+      </div>
+
+      <aside class="live-preview-pane" id="livePreviewPane" aria-label="Live engagement website preview">
+        <div class="live-pane-head">
+          <div class="live-pane-title">
+            <span>Live Website</span>
+            <span class="live-font-pill" id="liveFontBadge">Cinzel Decorative</span>
+          </div>
+          <button class="pin-btn" type="button" id="closePreviewBtn" title="Hide side website preview">Hide</button>
+        </div>
+
+        <div class="live-stage-bar" role="group" aria-label="Website preview stage">
+          <button class="live-stage-btn" type="button" id="stageInvitationBtn" aria-pressed="true">Invitation Names</button>
+          <button class="live-stage-btn" type="button" id="stageScratchRevealedBtn" aria-pressed="false">Scratch (M ♥ M)</button>
+          <button class="live-stage-btn" type="button" id="stageResetBtn" aria-pressed="false">Reset Foil</button>
+        </div>
+
+        <div class="iframe-frame-wrap">
+          <iframe
+            id="sitePreviewFrame"
+            class="site-preview-iframe"
+            src="index.html"
+            title="Live Engagement Invitation Preview"
+          ></iframe>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const FONTS = [
+      // All-Caps & Small-Caps (10)
+      {
+        id: "cinzel",
+        name: "Cinzel",
+        category: "allcaps",
+        badge: "All-Caps",
+        badgeClass: "badge--sc",
+        weights: [400, 600, 700],
+        note: "Monumental Roman engraved capitals. Sharp, symmetrical M with timeless wedding elegance.",
+        css: "'Cinzel', serif",
+        url: "https://fonts.google.com/specimen/Cinzel"
+      },
+      {
+        id: "cinzel-decorative",
+        name: "Cinzel Decorative",
+        category: "allcaps",
+        badge: "Ornate All-Caps",
+        badgeClass: "badge--sc",
+        weights: [400, 700, 900],
+        note: "Dramatic flared serifs and regal curves on the capital M without losing uppercase clarity.",
+        css: "'Cinzel Decorative', serif",
+        url: "https://fonts.google.com/specimen/Cinzel+Decorative"
+      },
+      {
+        id: "cormorant-sc",
+        name: "Cormorant SC",
+        category: "allcaps",
+        badge: "Small-Caps",
+        badgeClass: "badge--sc",
+        weights: [400, 600, 700],
+        note: "Small-caps companion to your invitation's Cormorant Garamond. Seamless luxury harmony.",
+        css: "'Cormorant SC', serif",
+        url: "https://fonts.google.com/specimen/Cormorant+SC"
+      },
+      {
+        id: "playfair-sc",
+        name: "Playfair Display SC",
+        category: "allcaps",
+        badge: "Small-Caps",
+        badgeClass: "badge--sc",
+        weights: [400, 700, 900],
+        note: "High-contrast editorial small-caps with bold vertical stems and refined ball terminals.",
+        css: "'Playfair Display SC', serif",
+        url: "https://fonts.google.com/specimen/Playfair+Display+SC"
+      },
+      {
+        id: "marcellus-sc",
+        name: "Marcellus SC",
+        category: "allcaps",
+        badge: "Small-Caps",
+        badgeClass: "badge--sc",
+        weights: [400],
+        note: "Softly flared classical Roman capitals — graceful, warm, and crisp at every size.",
+        css: "'Marcellus SC', serif",
+        url: "https://fonts.google.com/specimen/Marcellus+SC"
+      },
+      {
+        id: "bodoni-moda-sc",
+        name: "Bodoni Moda SC",
+        category: "allcaps",
+        badge: "Fashion Small-Caps",
+        badgeClass: "badge--sc",
+        weights: [400, 600, 700],
+        note: "Vogue-inspired high-contrast small-caps; the thick-thin M looks ultra-chic in rose gold.",
+        css: "'Bodoni Moda SC', serif",
+        url: "https://fonts.google.com/specimen/Bodoni+Moda+SC"
+      },
+      {
+        id: "baskervville-sc",
+        name: "Baskervville SC",
+        category: "allcaps",
+        badge: "Small-Caps",
+        badgeClass: "badge--sc",
+        weights: [400],
+        note: "Classic 18th-century book-inspired small-caps with balanced proportions and crisp serifs.",
+        css: "'Baskervville SC', serif",
+        url: "https://fonts.google.com/specimen/Baskervville+SC"
+      },
+      {
+        id: "cormorant-unicase",
+        name: "Cormorant Unicase",
+        category: "allcaps",
+        badge: "Unicase",
+        badgeClass: "badge--sc",
+        weights: [400, 600, 700],
+        note: "Distinctive unicase proportions keeping letters at capital height for bespoke monogram flair.",
+        css: "'Cormorant Unicase', serif",
+        url: "https://fonts.google.com/specimen/Cormorant+Unicase"
+      },
+      {
+        id: "julius-sans-one",
+        name: "Julius Sans One",
+        category: "allcaps",
+        badge: "All-Caps Sans",
+        badgeClass: "badge--sc",
+        weights: [400],
+        note: "Fine, architectural all-caps sans-serif with wide splayed M legs. Very crisp and contemporary.",
+        css: "'Julius Sans One', sans-serif",
+        url: "https://fonts.google.com/specimen/Julius+Sans+One"
+      },
+      {
+        id: "uncial-antiqua",
+        name: "Uncial Antiqua",
+        category: "allcaps",
+        badge: "Crest Capital",
+        badgeClass: "badge--sc",
+        weights: [400],
+        note: "Historic rounded uncial capital M with curved outer strokes — unmistakable royal crest feel.",
+        css: "'Uncial Antiqua', serif",
+        url: "https://fonts.google.com/specimen/Uncial+Antiqua"
+      },
+
+      // Display Serif Capitals (12)
+      {
+        id: "bodoni-moda",
+        name: "Bodoni Moda",
+        category: "display",
+        badge: "High-Contrast",
+        badgeClass: "",
+        weights: [400, 600, 700],
+        note: "Dramatic thick stems and razor hairlines. Makes the M pop on the scratch-card centerpiece.",
+        css: "'Bodoni Moda', serif",
+        url: "https://fonts.google.com/specimen/Bodoni+Moda"
+      },
+      {
+        id: "italiana",
+        name: "Italiana",
+        category: "display",
+        badge: "Editorial",
+        badgeClass: "",
+        weights: [400],
+        note: "Tall, slender, airy capital M inspired by Italian fine-art lettering.",
+        css: "'Italiana', serif",
+        url: "https://fonts.google.com/specimen/Italiana"
+      },
+      {
+        id: "yeseva-one",
+        name: "Yeseva One",
+        category: "display",
+        badge: "Bold Sculpted",
+        badgeClass: "",
+        weights: [400],
+        note: "Strong, confident, sculpted serif capital M that holds gradients richly.",
+        css: "'Yeseva One', serif",
+        url: "https://fonts.google.com/specimen/Yeseva+One"
+      },
+      {
+        id: "rozha-one",
+        name: "Rozha One",
+        category: "display",
+        badge: "Indian Wedding Classic",
+        badgeClass: "",
+        weights: [400],
+        note: "Bold Didone display face with dramatic vertical contrast — widely loved for luxury invites.",
+        css: "'Rozha One', serif",
+        url: "https://fonts.google.com/specimen/Rozha+One"
+      },
+      {
+        id: "viaoda-libre",
+        name: "Viaoda Libre",
+        category: "display",
+        badge: "Flared Monogram",
+        badgeClass: "",
+        weights: [400],
+        note: "Artistic high-contrast capital M with delicate diamond/flared serifs and sharp elegance.",
+        css: "'Viaoda Libre', serif",
+        url: "https://fonts.google.com/specimen/Viaoda+Libre"
+      },
+      {
+        id: "abril-fatface",
+        name: "Abril Fatface",
+        category: "display",
+        badge: "Heavy Statement",
+        badgeClass: "",
+        weights: [400],
+        note: "Ultra-bold Didone M that creates a strong foil-stamped emblem look on the scratch card.",
+        css: "'Abril Fatface', serif",
+        url: "https://fonts.google.com/specimen/Abril+Fatface"
+      },
+      {
+        id: "dm-serif-display",
+        name: "DM Serif Display",
+        category: "display",
+        badge: "Modern Editorial",
+        badgeClass: "",
+        weights: [400],
+        note: "Refined, crisp editorial serif with a sturdy, balanced capital M.",
+        css: "'DM Serif Display', serif",
+        url: "https://fonts.google.com/specimen/DM+Serif+Display"
+      },
+      {
+        id: "prata",
+        name: "Prata",
+        category: "display",
+        badge: "Sharp Serif",
+        badgeClass: "",
+        weights: [400],
+        note: "High-contrast serif with distinctive teardrop/spiky terminals and a sleek capital M.",
+        css: "'Prata', serif",
+        url: "https://fonts.google.com/specimen/Prata"
+      },
+      {
+        id: "forum",
+        name: "Forum",
+        category: "display",
+        badge: "Antique Roman",
+        badgeClass: "",
+        weights: [400],
+        note: "Poetic, slightly softened Roman capital M with subtle historical warmth.",
+        css: "'Forum', serif",
+        url: "https://fonts.google.com/specimen/Forum"
+      },
+      {
+        id: "gilda-display",
+        name: "Gilda Display",
+        category: "display",
+        badge: "Romantic Serif",
+        badgeClass: "",
+        weights: [400],
+        note: "Balanced, soft-contrast display serif with a refined, graceful capital M.",
+        css: "'Gilda Display', serif",
+        url: "https://fonts.google.com/specimen/Gilda+Display"
+      },
+      {
+        id: "bellefair",
+        name: "Bellefair",
+        category: "display",
+        badge: "Classical Serif",
+        badgeClass: "",
+        weights: [400],
+        note: "Slightly condensed, upright humanist serif with an understated, noble capital M.",
+        css: "'Bellefair', serif",
+        url: "https://fonts.google.com/specimen/Bellefair"
+      },
+      {
+        id: "libre-baskerville",
+        name: "Libre Baskerville",
+        category: "display",
+        badge: "Heritage Serif",
+        badgeClass: "",
+        weights: [400, 700],
+        note: "Classic wide-proportioned Baskerville capital M — clear, dignified, and deeply traditional.",
+        css: "'Libre Baskerville', serif",
+        url: "https://fonts.google.com/specimen/Libre+Baskerville"
+      },
+
+      // Modern / Geometric (2)
+      {
+        id: "poiret-one",
+        name: "Poiret One",
+        category: "modern",
+        badge: "Art Deco",
+        badgeClass: "badge--modern",
+        weights: [400],
+        note: "Sleek Art Deco geometric M with a low-pointed center vertex — Gatsby-inspired luxury.",
+        css: "'Poiret One', sans-serif",
+        url: "https://fonts.google.com/specimen/Poiret+One"
+      },
+      {
+        id: "tenor-sans",
+        name: "Tenor Sans",
+        category: "modern",
+        badge: "Minimal Chic",
+        badgeClass: "badge--modern",
+        weights: [400],
+        note: "Clean, wide, luxury-boutique sans-serif capitals — effortless modern minimalism.",
+        css: "'Tenor Sans', sans-serif",
+        url: "https://fonts.google.com/specimen/Tenor+Sans"
+      },
+
+      // Current Baseline (1)
+      {
+        id: "alex-brush",
+        name: "Alex Brush",
+        category: "current",
+        badge: "Current Script",
+        badgeClass: "badge--current",
+        weights: [400],
+        note: "Currently active in your Engagement/styles.css for .secret-letter and .name-initial.",
+        css: "'Alex Brush', serif",
+        url: "https://fonts.google.com/specimen/Alex+Brush"
+      }
+    ];
+
+    const COLOR_PRESETS = {
+      "berry-gold": { mode: "gradient", c1: "#7b2d43", c2: "#c69449" },
+      "deep-berry": { mode: "solid", c1: "#7b2d43", c2: "#7b2d43" },
+      "antique-gold": { mode: "solid", c1: "#b2803a", c2: "#b2803a" },
+      "rose-gold": { mode: "gradient", c1: "#b76e79", c2: "#e6be9a" },
+      "emerald-gold": { mode: "gradient", c1: "#245c3c", c2: "#c69449" },
+      "royal-navy": { mode: "solid", c1: "#1f355e", c2: "#1f355e" },
+      "plum-wine": { mode: "solid", c1: "#3a1c28", c2: "#3a1c28" }
+    };
+
+    const state = {
+      bride: "Meghana Suthraye",
+      groom: "Mohan Tadiparthi",
+      activeFontId: "cinzel-decorative",
+      livePreview: true,
+      liveStage: "invitation", // "invitation" | "scratch-revealed" | "scratch-covered"
+      fontScope: "whole-name", // "m-only" | "whole-name"
+      caseMode: "upper",       // "upper" | "title"
+      colorMode: "gradient",   // "gradient" | "solid"
+      colorScope: "m-only",    // "m-only" | "whole-name"
+      color1: "#7b2d43",
+      color2: "#c69449",
+      activePreset: "berry-gold",
+      weight: 600,
+      sizeRem: 3.4,
+      trackingEm: 0.02,
+      filter: "all",
+      pinned: new Set(["cinzel", "cinzel-decorative", "cormorant-sc"]),
+      allCovered: false
+    };
+
+    const cardsGrid = document.getElementById("cardsGrid");
+    const compareTray = document.getElementById("compareTray");
+    const compareGrid = document.getElementById("compareGrid");
+    const pinnedCount = document.getElementById("pinnedCount");
+    const toastEl = document.getElementById("toast");
+
+    function closestWeight(available, target) {
+      return available.reduce((prev, curr) =>
+        Math.abs(curr - target) < Math.abs(prev - target) ? curr : prev
+      );
+    }
+
+    function splitName(raw, fallback) {
+      const cleaned = (raw || "").trim() || fallback;
+      return {
+        initial: cleaned.charAt(0).toUpperCase(),
+        rest: cleaned.slice(1)
+      };
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-visible");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
+    }
+
+    function syncColorTokens() {
+      const root = document.documentElement;
+      root.style.setProperty("--custom-ink-solid", state.color1);
+      root.style.setProperty(
+        "--custom-ink-bg",
+        `linear-gradient(155deg, ${state.color1} 0%, ${state.color2} 100%)`
+      );
+
+      document.getElementById("colorModeSelect").value = state.colorMode;
+      document.getElementById("color1Input").value = state.color1;
+      document.getElementById("color2Input").value = state.color2;
+      document.getElementById("color2Chip").hidden = state.colorMode !== "gradient";
+      document.getElementById("color1Label").textContent =
+        state.colorMode === "gradient" ? "Color 1" : "Ink Color";
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.preset === state.activePreset));
+      });
+    }
+
+    function inkClass(isInitial) {
+      if (!isInitial && state.colorScope === "m-only") {
+        return "ink-default-rest";
+      }
+      return state.colorMode === "gradient" ? "ink-gradient" : "ink-solid";
+    }
+
+    function buildNameHTML(font, resolvedWeight, nameObj) {
+      const upperClass = state.caseMode === "upper" ? "is-uppercase" : "";
+      const mColorClass = inkClass(true);
+      const restColorClass = inkClass(false);
+
+      if (state.fontScope === "m-only") {
+        return `
+          <span class="couple-name ${upperClass}">
+            <span class="name-initial ${mColorClass}" style="font-family:${font.css}; font-weight:${resolvedWeight};">${escapeHtml(nameObj.initial)}</span><span class="name-rest name-rest--serif ${restColorClass}">${escapeHtml(nameObj.rest)}</span>
+          </span>
+        `;
+      }
+
+      return `
+        <span class="couple-name ${upperClass}" style="font-family:${font.css}; font-weight:${resolvedWeight};">
+          <span class="name-initial ${mColorClass}">${escapeHtml(nameObj.initial)}</span><span class="name-rest ${restColorClass}">${escapeHtml(nameObj.rest)}</span>
+        </span>
+      `;
+    }
+
+    function renderCompareTray() {
+      const pinnedFonts = FONTS.filter((f) => state.pinned.has(f.id));
+      pinnedCount.textContent = pinnedFonts.length;
+      compareTray.hidden = pinnedFonts.length === 0;
+      if (pinnedFonts.length === 0) {
+        compareGrid.innerHTML = "";
+        return;
+      }
+
+      const bride = splitName(state.bride, "Meghana Suthraye");
+      const groom = splitName(state.groom, "Mohan Tadiparthi");
+      const mColorClass = inkClass(true);
+
+      compareGrid.innerHTML = pinnedFonts
+        .map((font) => {
+          const w = closestWeight(font.weights, state.weight);
+          const isPreviewing = state.activeFontId === font.id;
+          return `
+            <div class="names-preview" style="padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="font-size:0.84rem; text-align:left;">${font.name}</strong>
+                <div style="display:flex; gap:5px;">
+                  <button class="preview-live-btn" type="button" data-preview="${font.id}" aria-pressed="${isPreviewing}" style="padding:4px 8px; font-size:0.7rem;">${isPreviewing ? "Live ✓" : "Preview"}</button>
+                  <button class="pin-btn" type="button" data-unpin="${font.id}" aria-label="Unpin ${font.name}">Remove</button>
+                </div>
+              </div>
+              <div class="monogram-pair" style="margin:2px 0;">
+                <span class="m-glyph ${mColorClass}" style="font-family:${font.css}; font-weight:${w}; font-size:2.5rem;">${escapeHtml(bride.initial)}</span>
+                <svg class="heart-icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <span class="m-glyph ${mColorClass}" style="font-family:${font.css}; font-weight:${w}; font-size:2.5rem;">${escapeHtml(groom.initial)}</span>
+              </div>
+              <div class="compare-card-names">
+                <div>${buildNameHTML(font, w, bride)} <span class="amp" style="font-size:1rem;">&amp;</span></div>
+                <div>${buildNameHTML(font, w, groom)}</div>
+              </div>
+              <button class="copy-btn" type="button" data-copy="${font.id}" style="margin-top:6px; padding:6px 10px; font-size:0.74rem;">Copy Prompt</button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderCards() {
+      const bride = splitName(state.bride, "Meghana Suthraye");
+      const groom = splitName(state.groom, "Mohan Tadiparthi");
+      const mColorClass = inkClass(true);
+
+      const visible = FONTS.filter(
+        (f) => state.filter === "all" || f.category === state.filter
+      );
+
+      document.documentElement.style.setProperty("--m-size", `${state.sizeRem}rem`);
+      document.documentElement.style.setProperty("--m-track", `${state.trackingEm}em`);
+
+      cardsGrid.innerHTML = visible
+        .map((font) => {
+          const w = closestWeight(font.weights, state.weight);
+          const isPinned = state.pinned.has(font.id);
+          const isPreviewing = state.activeFontId === font.id;
+          const scratchedClass = state.allCovered ? "" : "is-scratched";
+
+          return `
+            <article class="font-card ${isPinned ? "is-pinned" : ""} ${isPreviewing ? "is-previewing" : ""}" data-font-id="${font.id}">
+              <div class="card-top">
+                <div>
+                  <div class="font-name-row">
+                    <h2 class="font-title">${font.name}</h2>
+                    <span class="badge ${font.badgeClass}">${font.badge}</span>
+                  </div>
+                  <p class="font-note">${font.note}</p>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+                  <button
+                    type="button"
+                    class="preview-live-btn"
+                    data-preview="${font.id}"
+                    aria-pressed="${isPreviewing}"
+                  >${isPreviewing ? "Live ✓" : "Preview"}</button>
+                  <button
+                    type="button"
+                    class="pin-btn"
+                    data-pin="${font.id}"
+                    aria-pressed="${isPinned}"
+                  >${isPinned ? "Pinned ★" : "Pin ☆"}</button>
+                </div>
+              </div>
+
+              <div class="scratch-preview">
+                <div class="scratch-inner ${scratchedClass}" data-scratch-box>
+                  <span class="scratch-tag">Scratch Card Reveal</span>
+                  <button type="button" class="foil-btn" data-toggle-foil>
+                    ${state.allCovered ? "Reveal" : "Cover Foil"}
+                  </button>
+                  <div class="foil-overlay" data-foil-overlay title="Click to scratch & reveal">
+                    <span>Rose-Gold Foil</span>
+                    <span style="font-size:0.74rem; font-family:var(--font-sans); font-style:normal; opacity:0.8;">Click to reveal ${escapeHtml(bride.initial)} ♥ ${escapeHtml(groom.initial)}</span>
+                  </div>
+                  <div class="monogram-pair">
+                    <span class="m-glyph ${mColorClass}" style="font-family:${font.css}; font-weight:${w};">${escapeHtml(bride.initial)}</span>
+                    <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                    <span class="m-glyph ${mColorClass}" style="font-family:${font.css}; font-weight:${w};">${escapeHtml(groom.initial)}</span>
+                  </div>
+                  <span class="scratch-caption">Our Forever Begins</span>
+                </div>
+              </div>
+
+              <div class="names-preview">
+                <span class="names-tag">Bride &amp; Groom Names</span>
+                <div class="name-line">
+                  ${buildNameHTML(font, w, bride)}
+                  <span class="amp">&amp;</span>
+                </div>
+                <div class="name-line">
+                  ${buildNameHTML(font, w, groom)}
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="copy-btn" data-copy="${font.id}">
+                  Copy Prompt for ${font.name}
+                </button>
+                <a class="specimen-link" href="${font.url}" target="_blank" rel="noopener noreferrer">
+                  Google Fonts ↗
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      renderCompareTray();
+      syncLiveIframe();
+    }
+
+    // Event Wiring
+    document.getElementById("brideInput").addEventListener("input", (e) => {
+      state.bride = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById("groomInput").addEventListener("input", (e) => {
+      state.groom = e.target.value;
+      renderCards();
+    });
+
+    document.querySelectorAll("[data-font-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.fontScope = btn.dataset.fontScope;
+        document.querySelectorAll("[data-font-scope]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderCards();
+      });
+    });
+
+    document.querySelectorAll("[data-case-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.caseMode = btn.dataset.caseMode;
+        document.querySelectorAll("[data-case-mode]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderCards();
+      });
+    });
+
+    document.getElementById("colorModeSelect").addEventListener("change", (e) => {
+      state.colorMode = e.target.value;
+      state.activePreset = null;
+      syncColorTokens();
+      renderCards();
+    });
+
+    document.getElementById("colorScopeSelect").addEventListener("change", (e) => {
+      state.colorScope = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById("color1Input").addEventListener("input", (e) => {
+      state.color1 = e.target.value;
+      state.activePreset = null;
+      syncColorTokens();
+      syncLiveIframe();
+    });
+
+    document.getElementById("color2Input").addEventListener("input", (e) => {
+      state.color2 = e.target.value;
+      state.activePreset = null;
+      syncColorTokens();
+      syncLiveIframe();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset;
+        const p = COLOR_PRESETS[key];
+        if (!p) return;
+        state.colorMode = p.mode;
+        state.color1 = p.c1;
+        state.color2 = p.c2;
+        state.activePreset = key;
+        syncColorTokens();
+        renderCards();
+      });
+    });
+
+    document.getElementById("weightSelect").addEventListener("change", (e) => {
+      state.weight = Number(e.target.value);
+      renderCards();
+    });
+
+    document.getElementById("sizeRange").addEventListener("input", (e) => {
+      state.sizeRem = Number(e.target.value);
+      document.getElementById("sizeReadout").textContent = state.sizeRem.toFixed(1);
+      document.documentElement.style.setProperty("--m-size", `${state.sizeRem}rem`);
+      syncLiveIframe();
+    });
+
+    document.getElementById("trackRange").addEventListener("input", (e) => {
+      state.trackingEm = Number(e.target.value);
+      document.getElementById("trackReadout").textContent = state.trackingEm.toFixed(2);
+      document.documentElement.style.setProperty("--m-track", `${state.trackingEm}em`);
+      syncLiveIframe();
+    });
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderCards();
+      });
+    });
+
+    document.getElementById("toggleAllFoilBtn").addEventListener("click", (e) => {
+      state.allCovered = !state.allCovered;
+      e.target.textContent = state.allCovered ? "Reveal All Scratch Cards" : "Cover All Scratch Cards";
+      renderCards();
+    });
+
+    document.getElementById("clearPinsBtn").addEventListener("click", () => {
+      state.pinned.clear();
+      renderCards();
+    });
+
+    function buildAgentPrompt(font) {
+      const bride = splitName(state.bride, "Meghana Suthraye");
+      const groom = splitName(state.groom, "Mohan Tadiparthi");
+      const brideFull = (state.bride || "").trim() || "Meghana Suthraye";
+      const groomFull = (state.groom || "").trim() || "Mohan Tadiparthi";
+      const w = closestWeight(font.weights, state.weight);
+
+      const fontScopeLabel =
+        state.fontScope === "whole-name"
+          ? "Whole Name (apply to scratch card .secret-letter, .flying-m, .name-initial, AND .name-rest)"
+          : "Just 'M' Initial (apply to scratch card .secret-letter, .flying-m, and .name-initial; keep .name-rest in Cormorant Garamond)";
+
+      const caseLabel =
+        state.caseMode === "upper"
+          ? "ALL CAPS (text-transform: uppercase)"
+          : "Title Case";
+
+      const colorDesc =
+        state.colorMode === "gradient"
+          ? `2-Color Gradient (linear-gradient(155deg, ${state.color1} 0%, ${state.color2} 100%))`
+          : `Solid Color (${state.color1})`;
+
+      const colorScopeLabel =
+        state.colorScope === "whole-name"
+          ? "Whole Name (apply color/gradient to scratch card M, name initials, and full bride & groom names)"
+          : "Just 'M' Initials (apply color/gradient to scratch card M and name initials; keep rest of name in default dark plum #3a1c28)";
+
+      return [
+        "Please apply these typography and color customizations to my main engagement invitation project (Engagement/index.html, Engagement/styles.css, and Engagement/config.js if names changed):",
+        `- Bride Name: ${brideFull}`,
+        `- Groom Name: ${groomFull}`,
+        `- Scratch Card Initials: ${bride.initial} ♥ ${groom.initial}`,
+        `- Selected Font: ${font.name} (CSS: ${font.css})`,
+        `- Font Weight: ${w}`,
+        `- Apply Font To: ${fontScopeLabel}`,
+        `- Name Case: ${caseLabel}`,
+        `- M Size Setting: ${state.sizeRem.toFixed(1)}rem (scale .secret-letter and .name-initial proportionally)`,
+        `- Letter Spacing: ${state.trackingEm.toFixed(2)}em`,
+        `- Color Style: ${colorDesc}`,
+        `- Apply Color To: ${colorScopeLabel}`
+      ].join("\n");
+    }
+
+    async function copyTextWithFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // Fall through to execCommand fallback
+        }
+      }
+      const tmp = document.createElement("textarea");
+      tmp.value = text;
+      tmp.setAttribute("readonly", "");
+      tmp.style.position = "fixed";
+      tmp.style.opacity = "0";
+      document.body.appendChild(tmp);
+      tmp.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(tmp);
+      return ok;
+    }
+
+    document.getElementById("copyDrawerPromptBtn").addEventListener("click", async () => {
+      const textarea = document.getElementById("promptTextarea");
+      const ok = await copyTextWithFallback(textarea.value);
+      showToast(ok ? "Prompt copied to clipboard!" : "Select and copy the prompt above");
+    });
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      document.getElementById("promptDrawer").hidden = true;
+    });
+
+    document.addEventListener("click", async (e) => {
+      const pinBtn = e.target.closest("[data-pin]");
+      if (pinBtn) {
+        const id = pinBtn.dataset.pin;
+        if (state.pinned.has(id)) state.pinned.delete(id);
+        else state.pinned.add(id);
+        renderCards();
+        return;
+      }
+
+      const unpinBtn = e.target.closest("[data-unpin]");
+      if (unpinBtn) {
+        state.pinned.delete(unpinBtn.dataset.unpin);
+        renderCards();
+        return;
+      }
+
+      const foilToggle = e.target.closest("[data-toggle-foil], [data-foil-overlay]");
+      if (foilToggle) {
+        const box = foilToggle.closest("[data-scratch-box]");
+        const btn = box.querySelector("[data-toggle-foil]");
+        const revealed = box.classList.toggle("is-scratched");
+        btn.textContent = revealed ? "Cover Foil" : "Reveal";
+        return;
+      }
+
+      const previewBtn = e.target.closest("[data-preview]");
+      if (previewBtn) {
+        state.activeFontId = previewBtn.dataset.preview;
+        if (!state.livePreview) {
+          setLivePreviewEnabled(true);
+        }
+        renderCards();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const font = FONTS.find((f) => f.id === copyBtn.dataset.copy);
+        if (!font) return;
+        state.activeFontId = font.id;
+        renderCards();
+        const promptText = buildAgentPrompt(font);
+        const drawer = document.getElementById("promptDrawer");
+        const textarea = document.getElementById("promptTextarea");
+        document.getElementById("promptFontLabel").textContent = font.name;
+        textarea.value = promptText;
+        drawer.hidden = false;
+
+        const ok = await copyTextWithFallback(promptText);
+        showToast(
+          ok
+            ? `Copied full prompt for ${font.name}!`
+            : `Prompt generated below for ${font.name}`
+        );
+      }
+    });
+
+    /* =========================================================================
+     * Real-Time Main Website Iframe Sync & Stage Switching
+     * ========================================================================= */
+    const siteIframe = document.getElementById("sitePreviewFrame");
+    const workspaceLayout = document.getElementById("workspaceLayout");
+    const livePreviewPane = document.getElementById("livePreviewPane");
+    const togglePreviewBtn = document.getElementById("togglePreviewBtn");
+    const liveFontBadge = document.getElementById("liveFontBadge");
+
+    function setLivePreviewEnabled(enabled) {
+      state.livePreview = enabled;
+      workspaceLayout.classList.toggle("has-preview", enabled);
+      livePreviewPane.hidden = !enabled;
+      togglePreviewBtn.setAttribute("aria-pressed", String(enabled));
+      togglePreviewBtn.textContent = enabled
+        ? "Live Website Preview: ON"
+        : "Live Website Preview: OFF";
+      if (enabled) {
+        syncLiveIframe();
+      }
+    }
+
+    function applyIframeStage(doc) {
+      if (!doc) return;
+      const postcardStage = doc.getElementById("postcardStage");
+      const invitationStage = doc.getElementById("invitationStage");
+      const postcardWrapper = doc.getElementById("postcardWrapper");
+      const scratchCanvas = doc.getElementById("scratchCanvas");
+      const bgSplitLayer = doc.getElementById("bgSplitLayer");
+      const bgCoupleLayer = doc.getElementById("bgCoupleLayer");
+      const replayBtn = doc.getElementById("replayBtn");
+
+      document.getElementById("stageInvitationBtn").setAttribute("aria-pressed", String(state.liveStage === "invitation"));
+      document.getElementById("stageScratchRevealedBtn").setAttribute("aria-pressed", String(state.liveStage === "scratch-revealed"));
+      document.getElementById("stageResetBtn").setAttribute("aria-pressed", String(state.liveStage === "scratch-covered"));
+
+      if (state.liveStage === "invitation") {
+        if (postcardStage) {
+          postcardStage.classList.add("is-hidden");
+          postcardStage.setAttribute("aria-hidden", "true");
+        }
+        if (invitationStage) {
+          invitationStage.classList.add("is-visible");
+          invitationStage.setAttribute("aria-hidden", "false");
+        }
+        if (bgSplitLayer) bgSplitLayer.classList.add("is-faded");
+        if (bgCoupleLayer) bgCoupleLayer.classList.add("is-active");
+      } else if (state.liveStage === "scratch-revealed") {
+        if (invitationStage) {
+          invitationStage.classList.remove("is-visible");
+          invitationStage.setAttribute("aria-hidden", "true");
+        }
+        if (postcardStage) {
+          postcardStage.classList.remove("is-hidden");
+          postcardStage.setAttribute("aria-hidden", "false");
+        }
+        if (postcardWrapper) {
+          postcardWrapper.classList.remove("is-opening", "is-uniting");
+          postcardWrapper.classList.add("is-revealed");
+        }
+        if (scratchCanvas) scratchCanvas.classList.add("is-cleared");
+        if (bgSplitLayer) bgSplitLayer.classList.remove("is-faded");
+        if (bgCoupleLayer) bgCoupleLayer.classList.remove("is-active");
+      } else if (state.liveStage === "scratch-covered") {
+        if (replayBtn && invitationStage && invitationStage.classList.contains("is-visible")) {
+          replayBtn.click();
+        } else {
+          if (invitationStage) {
+            invitationStage.classList.remove("is-visible");
+            invitationStage.setAttribute("aria-hidden", "true");
+          }
+          if (postcardStage) {
+            postcardStage.classList.remove("is-hidden");
+            postcardStage.setAttribute("aria-hidden", "false");
+          }
+          if (postcardWrapper) postcardWrapper.classList.remove("is-revealed", "is-opening", "is-uniting");
+          if (scratchCanvas) scratchCanvas.classList.remove("is-cleared");
+        }
+      }
+    }
+
+    function syncLiveIframe() {
+      const font = FONTS.find((f) => f.id === state.activeFontId) || FONTS[0];
+      if (liveFontBadge) liveFontBadge.textContent = font.name;
+      if (!state.livePreview || !siteIframe) return;
+
+      let doc;
+      try {
+        doc = siteIframe.contentDocument;
+      } catch {
+        return;
+      }
+      if (!doc || !doc.head || !doc.body) return;
+
+      if (!doc.getElementById("portalFontsLink")) {
+        const link = doc.createElement("link");
+        link.id = "portalFontsLink";
+        link.rel = "stylesheet";
+        link.href = "fonts/fonts.css";
+        doc.head.appendChild(link);
+      }
+
+      const audio = doc.getElementById("bgMusicAudio");
+      if (audio) audio.muted = true;
+
+      // Sync edited bride/groom names into the iframe DOM
+      const bride = splitName(state.bride, "Meghana Suthraye");
+      const groom = splitName(state.groom, "Mohan Tadiparthi");
+      const sBride = doc.getElementById("scratchBrideM");
+      const sGroom = doc.getElementById("scratchGroomM");
+      const fBride = doc.getElementById("flyingBrideM");
+      const fGroom = doc.getElementById("flyingGroomM");
+      if (sBride) sBride.textContent = bride.initial;
+      if (sGroom) sGroom.textContent = groom.initial;
+      if (fBride) fBride.textContent = bride.initial;
+      if (fGroom) fGroom.textContent = groom.initial;
+
+      const brideInitialEl = doc.querySelector(".name-initial--bride");
+      const groomInitialEl = doc.querySelector(".name-initial--groom");
+      if (brideInitialEl) {
+        brideInitialEl.textContent = bride.initial;
+        if (brideInitialEl.nextElementSibling) brideInitialEl.nextElementSibling.textContent = bride.rest;
+      }
+      if (groomInitialEl) {
+        groomInitialEl.textContent = groom.initial;
+        if (groomInitialEl.nextElementSibling) groomInitialEl.nextElementSibling.textContent = groom.rest;
+      }
+
+      const w = closestWeight(font.weights, state.weight);
+      const scale = (state.sizeRem / 3.4).toFixed(3);
+      const colorCss =
+        state.colorMode === "gradient"
+          ? `background: linear-gradient(155deg, ${state.color1} 0%, ${state.color2} 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important;`
+          : `background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: ${state.color1} !important; color: ${state.color1} !important;`;
+
+      const restFontCss =
+        state.fontScope === "whole-name"
+          ? `font-family: ${font.css} !important; font-weight: ${w} !important;`
+          : `font-family: var(--font-serif) !important; font-weight: 600 !important;`;
+
+      const restColorCss =
+        state.colorScope === "whole-name"
+          ? colorCss
+          : `background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: var(--ink-primary) !important; color: var(--ink-primary) !important;`;
+
+      const caseCss = state.caseMode === "upper" ? "uppercase" : "none";
+
+      let styleEl = doc.getElementById("portalLiveOverride");
+      if (!styleEl) {
+        styleEl = doc.createElement("style");
+        styleEl.id = "portalLiveOverride";
+        doc.head.appendChild(styleEl);
+      }
+
+      styleEl.textContent = `
+        .secret-letter,
+        .flying-m,
+        .name-initial {
+          font-family: ${font.css} !important;
+          font-weight: ${w} !important;
+          letter-spacing: ${state.trackingEm}em !important;
+          text-transform: ${caseCss} !important;
+          ${colorCss}
+        }
+        .secret-letter {
+          font-size: calc(${scale} * clamp(2.9rem, 8.2vw, 4.1rem)) !important;
+        }
+        .name-initial {
+          display: inline !important;
+          margin-inline: 0 !important;
+          padding-inline: 0 0.02em !important;
+          font-size: calc(${scale} * clamp(2.2rem, 1.2rem + 3.6vw, 3.2rem)) !important;
+        }
+        .name-rest {
+          display: inline !important;
+          ${restFontCss}
+          letter-spacing: ${state.trackingEm}em !important;
+          text-transform: ${caseCss} !important;
+          ${restColorCss}
+        }
+        .couple-name {
+          display: inline !important;
+          text-transform: ${caseCss} !important;
+        }
+      `;
+
+      applyIframeStage(doc);
+    }
+
+    togglePreviewBtn.addEventListener("click", () => {
+      setLivePreviewEnabled(!state.livePreview);
+    });
+
+    document.getElementById("closePreviewBtn").addEventListener("click", () => {
+      setLivePreviewEnabled(false);
+    });
+
+    document.getElementById("stageInvitationBtn").addEventListener("click", () => {
+      state.liveStage = "invitation";
+      applyIframeStage(siteIframe.contentDocument);
+    });
+
+    document.getElementById("stageScratchRevealedBtn").addEventListener("click", () => {
+      state.liveStage = "scratch-revealed";
+      applyIframeStage(siteIframe.contentDocument);
+    });
+
+    document.getElementById("stageResetBtn").addEventListener("click", () => {
+      state.liveStage = "scratch-covered";
+      applyIframeStage(siteIframe.contentDocument);
+    });
+
+    siteIframe.addEventListener("load", () => {
+      // Wait briefly for index.html initial JS setup, then sync font overrides and stage
+      setTimeout(syncLiveIframe, 120);
+    });
+
+    syncColorTokens();
+    renderCards();
+
+    async function verifyExternalFontsLoaded() {
+      const statusEl = document.getElementById("fontLoadStatus");
+      const bannerEl = document.getElementById("offlineBanner");
+      if (!document.fonts || !document.fonts.load) {
+        statusEl.textContent = "Fonts ready";
+        bannerEl.hidden = true;
+        return;
+      }
+      try {
+        await Promise.all(
+          FONTS.map((f) => {
+            const w = closestWeight(f.weights, state.weight);
+            return document.fonts.load(`${w} 24px "${f.name}"`, "M");
+          })
+        );
+        const loadedCount = FONTS.filter((f) => {
+          const w = closestWeight(f.weights, state.weight);
+          return document.fonts.check(`${w} 24px "${f.name}"`, "M");
+        }).length;
+
+        if (loadedCount === FONTS.length) {
+          statusEl.textContent = `All ${FONTS.length} fonts loaded ✓`;
+          bannerEl.hidden = true;
+        } else {
+          statusEl.textContent = `${loadedCount}/${FONTS.length} fonts loaded`;
+          bannerEl.hidden = loadedCount > 0;
+        }
+      } catch {
+        statusEl.textContent = "Font loading issue — refresh page";
+        bannerEl.hidden = false;
+      }
+    }
+
+    verifyExternalFontsLoaded();
+  </script>
+</body>
+</html>

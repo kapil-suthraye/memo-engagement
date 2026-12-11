@@ -1,3 +1,43 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-11.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-12.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cormorant-sc-13.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant SC";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/cormorant-sc-14.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/cormorant-sc-15.woff2") format("woff2");
+}
+
 :root {
   --bg-cream: #fdfaf7;
   --bg-blur: 4px;
@@ -386,19 +426,20 @@ body {
 .secret-letter {
   position: relative;
   z-index: 1;
-  font-family: "Alex Brush", var(--font-serif);
-  font-weight: 400;
+  font-family: "Cormorant SC", var(--font-serif);
+  font-weight: 600;
   font-style: normal;
   font-size: clamp(2.9rem, 8.2vw, 4.1rem);
-  line-height: 1.25;
-  padding-block: 0.18em 0.14em;
-  padding-inline: 0.18em 0.24em;
-  margin-block: -0.18em -0.14em;
-  margin-inline: -0.1em -0.14em;
-  color: #9e3b52;
-  background: linear-gradient(155deg, #7b2d43 0%, #b83b5e 52%, #c69449 100%);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  padding-block: 0.08em;
+  padding-inline: 0.08em;
+  margin: 0;
+  color: #7b2d43;
+  background: linear-gradient(155deg, #7b2d43 0%, #c69449 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
   transition: opacity 0.12s ease;
 }
@@ -447,16 +488,18 @@ body {
   z-index: 40;
   margin: 0;
   pointer-events: none;
-  font-family: "Alex Brush", var(--font-serif);
-  font-weight: 400;
+  font-family: "Cormorant SC", var(--font-serif);
+  font-weight: 600;
   font-style: normal;
-  line-height: 1.25;
-  padding-block: 0.18em 0.14em;
-  padding-inline: 0.18em 0.24em;
-  color: #9e3b52;
-  background: linear-gradient(155deg, #7b2d43 0%, #b83b5e 52%, #c69449 100%);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  padding-block: 0.08em;
+  padding-inline: 0.08em;
+  color: #7b2d43;
+  background: linear-gradient(155deg, #7b2d43 0%, #c69449 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
   transform-origin: center center;
   will-change: transform, opacity;
@@ -709,25 +752,24 @@ body {
 }
 
 .couple-name {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline;
 }
 
 .name-initial {
   display: inline-block;
-  font-family: "Alex Brush", var(--font-serif);
-  font-weight: 400;
+  font-family: "Cormorant SC", var(--font-serif);
+  font-weight: 600;
   font-style: normal;
-  font-size: clamp(2.55rem, 1.4rem + 4.6vw, 3.75rem);
-  line-height: 1.25;
-  padding-block: 0.18em 0.14em;
-  padding-inline: 0.18em 0.24em;
-  margin-block: -0.18em -0.14em;
-  margin-inline: -0.1em -0.18em;
-  color: #9e3b52;
-  background: linear-gradient(155deg, #7b2d43 0%, #b83b5e 52%, #c69449 100%);
+  font-size: clamp(2.4rem, 1.35rem + 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  padding: 0 0.02em 0 0;
+  margin: 0;
+  color: #7b2d43;
+  background: linear-gradient(155deg, #7b2d43 0%, #c69449 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
   user-select: none;
 }
@@ -740,26 +782,25 @@ body {
 .name-rest {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(1.85rem, 1.1rem + 3.2vw, 2.75rem);
+  font-size: clamp(1.78rem, 1rem + 3vw, 2.65rem);
   line-height: 1.12;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--ink-primary);
 }
 
 .ampersand {
-  font-family: "Alex Brush", var(--font-serif);
-  font-style: normal;
-  font-weight: 400;
-  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 1rem + 2.2vw, 2.35rem);
   line-height: 1.15;
   color: #b83b5e;
   background: linear-gradient(145deg, #b83b5e 15%, #c69449 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-block: 0.1em;
-  padding-inline: 0.06em 0.1em;
-  margin-block: -0.1em;
+  padding-block: 0.05em;
+  padding-inline: 0.04em 0.08em;
 }
 
 .inv-title {
@@ -875,8 +916,34 @@ body {
 }
 
 .detail-box {
+  position: relative;
   padding: 16px 15px;
   border-radius: 16px;
+}
+
+.detail-corner-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.detail-date .detail-corner-icon {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(198, 148, 73, 0.38);
+  color: var(--ink-accent);
+}
+
+.detail-venue .detail-corner-icon {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #b5d3bc;
+  color: var(--ink-sage-title);
 }
 
 .detail-date {
@@ -903,6 +970,7 @@ body {
 
 .detail-label {
   display: block;
+  padding-inline-end: 36px;
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.14em;
