@@ -33,6 +33,22 @@
   </div>
 
   <main class="stage">
+    <!-- Floating Background Music Toggle -->
+    <button
+      type="button"
+      id="musicToggleBtn"
+      class="music-toggle-btn is-paused"
+      aria-label="Toggle background music"
+      aria-pressed="false"
+    >
+      <span class="music-eq" aria-hidden="true">
+        <span class="music-eq-bar"></span>
+        <span class="music-eq-bar"></span>
+        <span class="music-eq-bar"></span>
+      </span>
+      <span id="musicToggleLabel">Music Off</span>
+    </button>
+
     <!-- STAGE 1: Initial Postcard with Two Rings on Opposite Corners -->
     <section id="postcardStage" class="postcard-stage" aria-label="Engagement Postcard" aria-hidden="false">
       <div
@@ -254,6 +270,8 @@
       <circle cx="76" cy="39" r="21" stroke="#B2803A" stroke-width="4.5" />
     </svg>
   </div>
+
+  <audio id="bgMusicAudio" preload="auto" loop hidden></audio>
 
   <script src="config.js"></script>
   <script src="script.js"></script>

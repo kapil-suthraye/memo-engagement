@@ -36,5 +36,15 @@ window.INVITATION_CONFIG = {
   rsvpNote: "Kindly bless us with your presence",
 
   // Postcard Cover Label
-  postcardLabel: "Engagement Invitation"
+  postcardLabel: "Engagement Invitation",
+
+  // Background Music (Engagement/audio/until-i-found-you.mp3 starts cleanly at the 5th-second hook)
+  music: {
+    enabled: true,
+    src: "audio/until-i-found-you.mp3",
+    volume: 0.62,
+    fadeInSeconds: 1.5,
+    startOffsetSeconds: 0,
+    loopCrossfadeSeconds: 1.6
+  }
 };

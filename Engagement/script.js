@@ -18,7 +18,15 @@
       message:
         "With joyful hearts, we invite you to celebrate the beginning of our forever with love, laughter, and blessings.",
       rsvpNote: "Kindly bless us with your presence",
-      postcardLabel: "Engagement Invitation"
+      postcardLabel: "Engagement Invitation",
+      music: {
+        enabled: true,
+        src: "audio/until-i-found-you.mp3",
+        volume: 0.62,
+        fadeInSeconds: 1.5,
+        startOffsetSeconds: 0,
+        loopCrossfadeSeconds: 1.6
+      }
     },
     window.INVITATION_CONFIG || {}
   );
@@ -45,6 +53,9 @@
   const invitationStage = document.getElementById("invitationStage");
   const coupleHeading = document.getElementById("coupleHeading");
   const replayBtn = document.getElementById("replayBtn");
+  const musicToggleBtn = document.getElementById("musicToggleBtn");
+  const musicToggleLabel = document.getElementById("musicToggleLabel");
+  const bgMusicAudio = document.getElementById("bgMusicAudio");
   const mapLink = document.getElementById("mapLink");
   const countdownGrid = document.getElementById("countdownGrid");
   const cdDays = document.getElementById("cdDays");
@@ -837,6 +848,7 @@
     );
 
     // Open postcard & reveal details card while rings & both M letters glide into place
+    musicPlayer.onDetailsOpen(flightDuration / 1000);
     postcardWrapper.classList.add("is-opening");
     bgSplitLayer.classList.add("is-faded");
     bgCoupleLayer.classList.add("is-active");
@@ -884,6 +896,7 @@
     if (postcardHintText) {
       postcardHintText.textContent = "Secret revealed — opening invitation…";
     }
+    musicPlayer.onReveal();
 
     timers.push(
       setTimeout(() => {
@@ -894,6 +907,7 @@
 
   function replayPostcard() {
     setCalendarMenuOpen(false);
+    musicPlayer.reset();
     clearScheduledTimers();
     cancelActiveFlights();
     if (flyingBrideM) flyingBrideM.hidden = true;
@@ -939,6 +953,7 @@
           // Ignore capture errors on synthetic events
         }
       }
+      musicPlayer.onFirstScratch();
       const pt = getCanvasPoint(event);
       scratchAt(null, pt);
       lastPointer = pt;
@@ -946,6 +961,7 @@
 
     scratchCanvas.addEventListener("pointermove", (event) => {
       if (!isDrawing || isScratched || isAnimating) return;
+      musicPlayer.ensureUnlocked();
       const pt = getCanvasPoint(event);
       scratchAt(lastPointer, pt);
       lastPointer = pt;
@@ -954,6 +970,7 @@
 
     const endScratch = () => {
       if (!isDrawing) return;
+      musicPlayer.ensureUnlocked();
       isDrawing = false;
       lastPointer = null;
       checkScratchProgress(true);
@@ -1050,6 +1067,507 @@
       }
     });
   }
+
+  // Background Music Controller (Sample-accurate crossfade loop + <audio> & Web Audio fallback)
+  const musicPlayer = (() => {
+    const cfg = Object.assign(
+      {
+        enabled: true,
+        src: "",
+        volume: 0.62,
+        fadeInSeconds: 1.5,
+        startOffsetSeconds: 0,
+        loopCrossfadeSeconds: 1.6
+      },
+      baseConfig.music || {}
+    );
+    const targetVol = Math.max(0.05, Math.min(1, Number(cfg.volume) || 0.62));
+    const fadeSec = Math.max(0.4, Number(cfg.fadeInSeconds) || 1.5);
+    const startOffset = Math.max(0, Number(cfg.startOffsetSeconds) || 0);
+    const loopXfadeSec = Math.max(0.4, Number(cfg.loopCrossfadeSeconds) || 1.6);
+
+    let isPlaying = false;
+    let userMuted = false;
+    let useSynthFallback = !cfg.src || !bgMusicAudio;
+    let htmlFadeRaf = null;
+    let htmlMonitorTimer = null;
+    let audioCtx = null;
+    let masterGain = null;
+    let reverbNode = null;
+    let synthTimer = null;
+    let stepIndex = 0;
+
+    // Decoded buffer crossfade engine (eliminates restart gap & tail cutoffs)
+    let prefetchedBytes = null;
+    let decodedBuffer = null;
+    let decodePromise = null;
+    let loopGen = 0;
+    let nextLoopTimer = null;
+    let activeBufferSources = [];
+
+    // Dual-deck HTMLAudio fallback when Web Audio buffer is unavailable (e.g. file://)
+    const deckA = bgMusicAudio;
+    const deckB = bgMusicAudio ? bgMusicAudio.cloneNode() : null;
+    if (deckA) deckA.loop = false;
+    if (deckB) {
+      deckB.id = "";
+      deckB.loop = false;
+    }
+    let activeDeck = deckA;
+    let crossfadingDecks = false;
+    let currentHtmlVol = targetVol;
+
+    const BARS = [
+      { bass: 174.61, chord: [261.63, 349.23, 440.0, 523.25], melody: [440.0, null, 523.25, 587.33, null, 523.25] },
+      { bass: 146.83, chord: [220.0, 293.66, 349.23, 440.0], melody: [440.0, null, 349.23, 392.0, null, 440.0] },
+      { bass: 116.54, chord: [233.08, 293.66, 349.23, 466.16], melody: [349.23, null, 392.0, 440.0, null, 392.0] },
+      { bass: 130.81, chord: [261.63, 329.63, 392.0, 466.16], melody: [392.0, null, 349.23, 329.63, null, 293.66] }
+    ];
+
+    function syncButton() {
+      if (!musicToggleBtn) return;
+      musicToggleBtn.hidden = !cfg.enabled;
+      musicToggleBtn.classList.toggle("is-paused", !isPlaying);
+      musicToggleBtn.setAttribute("aria-pressed", String(isPlaying));
+      if (musicToggleLabel) {
+        musicToggleLabel.textContent = isPlaying ? "Music On" : "Music Off";
+      }
+    }
+
+    function createImpulse(ctx, duration = 2.1, decay = 2.6) {
+      const len = Math.floor(ctx.sampleRate * duration);
+      const impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+        }
+      }
+      return impulse;
+    }
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0;
+        reverbNode = audioCtx.createConvolver();
+        reverbNode.buffer = createImpulse(audioCtx);
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.value = 0.28;
+        masterGain.connect(audioCtx.destination);
+        masterGain.connect(reverbNode);
+        reverbNode.connect(wetGain);
+        wetGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function stopBufferSources() {
+      loopGen += 1;
+      if (nextLoopTimer) {
+        clearTimeout(nextLoopTimer);
+        nextLoopTimer = null;
+      }
+      activeBufferSources.forEach(({ src }) => {
+        try {
+          src.stop();
+          src.disconnect();
+        } catch {
+          // Ignore already-stopped source
+        }
+      });
+      activeBufferSources = [];
+    }
+
+    function scheduleBufferCycle(startWhen, isCrossfadeIn, gen) {
+      if (!audioCtx || !masterGain || !decodedBuffer || gen !== loopGen || !isPlaying) return;
+      const playStart = Math.min(startOffset, Math.max(0, decodedBuffer.duration - 4));
+      const span = Math.max(2, decodedBuffer.duration - playStart);
+      const xfade = Math.min(loopXfadeSec, span * 0.25);
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = decodedBuffer;
+      const cycleGain = audioCtx.createGain();
+      if (isCrossfadeIn) {
+        cycleGain.gain.setValueAtTime(0.0001, startWhen);
+        cycleGain.gain.linearRampToValueAtTime(1.0, startWhen + xfade);
+      } else {
+        cycleGain.gain.setValueAtTime(1.0, startWhen);
+      }
+      const fadeOutStart = startWhen + span - xfade;
+      cycleGain.gain.setValueAtTime(1.0, fadeOutStart);
+      cycleGain.gain.linearRampToValueAtTime(0.0001, startWhen + span);
+
+      src.connect(cycleGain);
+      cycleGain.connect(masterGain);
+      src.start(startWhen, playStart, span);
+      src.stop(startWhen + span + 0.05);
+
+      const entry = { src, cycleGain };
+      activeBufferSources.push(entry);
+      src.onended = () => {
+        activeBufferSources = activeBufferSources.filter((item) => item !== entry);
+      };
+
+      const leadMs = Math.max(200, (fadeOutStart - audioCtx.currentTime - 0.14) * 1000);
+      nextLoopTimer = setTimeout(() => {
+        scheduleBufferCycle(fadeOutStart, true, gen);
+      }, leadMs);
+    }
+
+    function tryPreloadAndDecode() {
+      if (!cfg.src || typeof fetch !== "function") return;
+      fetch(cfg.src)
+        .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error("Audio fetch failed"))))
+        .then((buf) => {
+          prefetchedBytes = buf;
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) {
+            audioCtx = new Ctx();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0;
+            reverbNode = audioCtx.createConvolver();
+            reverbNode.buffer = createImpulse(audioCtx);
+            const wetGain = audioCtx.createGain();
+            wetGain.gain.value = 0.28;
+            masterGain.connect(audioCtx.destination);
+            masterGain.connect(reverbNode);
+            reverbNode.connect(wetGain);
+            wetGain.connect(audioCtx.destination);
+          }
+          if (!decodePromise) {
+            decodePromise = audioCtx.decodeAudioData(prefetchedBytes.slice(0)).then((decoded) => {
+              decodedBuffer = decoded;
+              return decoded;
+            });
+          }
+          return decodePromise;
+        })
+        .catch(() => {
+          // Offline / file:// fallback: HTMLAudio decks remain active
+        });
+    }
+
+    function pluckNote(freq, time, dur, gainAmt, isMelody) {
+      if (!audioCtx || !masterGain) return;
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+      const osc2Gain = audioCtx.createGain();
+
+      osc1.type = isMelody ? "sine" : "triangle";
+      osc1.frequency.setValueAtTime(freq, time);
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, time);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(isMelody ? 1800 : 1200, time);
+      filter.frequency.exponentialRampToValueAtTime(420, time + dur);
+
+      env.gain.setValueAtTime(0.0001, time);
+      env.gain.linearRampToValueAtTime(gainAmt, time + 0.025);
+      env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+      osc2Gain.gain.value = isMelody ? 0.12 : 0.18;
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+
+      osc1.start(time);
+      osc2.start(time);
+      osc1.stop(time + dur + 0.05);
+      osc2.stop(time + dur + 0.05);
+    }
+
+    function scheduleBeat() {
+      if (!audioCtx || !isPlaying || !useSynthFallback) return;
+      const now = audioCtx.currentTime;
+      const bar = BARS[Math.floor(stepIndex / 6) % BARS.length];
+      const beat = stepIndex % 6;
+      if (beat === 0) {
+        pluckNote(bar.bass, now + 0.02, 2.2, 0.24, false);
+      }
+      const arpOrder = [0, 1, 2, 3, 2, 1];
+      pluckNote(bar.chord[arpOrder[beat]], now + 0.02, 0.95, beat === 0 || beat === 3 ? 0.12 : 0.08, false);
+      const melFreq = bar.melody[beat];
+      if (melFreq) {
+        pluckNote(melFreq, now + 0.03, 1.35, 0.09, true);
+      }
+      stepIndex += 1;
+    }
+
+    function fadeHtmlDeck(deck, destVol, durSec, onDone) {
+      if (!deck) return;
+      if (deck._fadeRaf) cancelAnimationFrame(deck._fadeRaf);
+      const startVol = deck.volume;
+      const startTime = performance.now();
+      const ms = Math.max(50, durSec * 1000);
+      function tick(now) {
+        const t = Math.min(1, (now - startTime) / ms);
+        deck.volume = Math.max(0, Math.min(1, startVol + (destVol - startVol) * t));
+        if (t < 1) {
+          deck._fadeRaf = requestAnimationFrame(tick);
+        } else {
+          deck._fadeRaf = null;
+          if (destVol === 0) deck.pause();
+          if (onDone) onDone();
+        }
+      }
+      deck._fadeRaf = requestAnimationFrame(tick);
+    }
+
+    function seekDeckToOffset(deck) {
+      if (!deck) return;
+      try {
+        if (deck.readyState >= 1) {
+          deck.currentTime = Math.min(startOffset, Math.max(0, (deck.duration || 30) - 2));
+        }
+      } catch {
+        // Ignore seek errors before metadata loads
+      }
+    }
+
+    function stopHtmlLoopMonitor() {
+      if (htmlMonitorTimer) {
+        clearInterval(htmlMonitorTimer);
+        htmlMonitorTimer = null;
+      }
+      crossfadingDecks = false;
+    }
+
+    function startHtmlLoopMonitor() {
+      stopHtmlLoopMonitor();
+      if (!deckA || !deckB) return;
+      htmlMonitorTimer = setInterval(() => {
+        if (!isPlaying || decodedBuffer || useSynthFallback || !activeDeck || crossfadingDecks) return;
+        const dur = activeDeck.duration;
+        if (!dur || !Number.isFinite(dur)) return;
+        const remaining = dur - activeDeck.currentTime;
+        if (remaining <= loopXfadeSec + 0.08) {
+          crossfadingDecks = true;
+          const outgoing = activeDeck;
+          const incoming = activeDeck === deckA ? deckB : deckA;
+          activeDeck = incoming;
+          seekDeckToOffset(incoming);
+          incoming.volume = 0.01;
+          const p = incoming.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              // Single-deck fallback if browser blocks second element
+              activeDeck = outgoing;
+              crossfadingDecks = false;
+            });
+          }
+          fadeHtmlDeck(outgoing, 0, loopXfadeSec, () => {
+            seekDeckToOffset(outgoing);
+            crossfadingDecks = false;
+          });
+          fadeHtmlDeck(incoming, currentHtmlVol, loopXfadeSec);
+        }
+      }, 120);
+    }
+
+    function startSynth(destVol, durSec) {
+      useSynthFallback = true;
+      const ctx = ensureAudioCtx();
+      if (!ctx || !masterGain) return;
+      const now = ctx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value || 0.001, now);
+      masterGain.gain.linearRampToValueAtTime(destVol, now + durSec);
+      if (!synthTimer) {
+        scheduleBeat();
+        synthTimer = setInterval(scheduleBeat, 410);
+      }
+    }
+
+    function pauseAllDecks(immediate = false) {
+      stopHtmlLoopMonitor();
+      [deckA, deckB].forEach((deck) => {
+        if (!deck) return;
+        if (immediate) {
+          if (deck._fadeRaf) {
+            cancelAnimationFrame(deck._fadeRaf);
+            deck._fadeRaf = null;
+          }
+          deck.pause();
+          deck.volume = 0;
+          seekDeckToOffset(deck);
+        } else if (!deck.paused) {
+          fadeHtmlDeck(deck, 0, 0.25);
+        }
+      });
+    }
+
+    let pendingPlayOnGesture = false;
+
+    function start(ratio = 1.0, durSec = 0.08) {
+      if (!cfg.enabled) return;
+      const destVol = Math.max(0.02, targetVol * ratio);
+      currentHtmlVol = destVol;
+      isPlaying = true;
+      pendingPlayOnGesture = false;
+
+      if (!useSynthFallback && decodedBuffer) {
+        pauseAllDecks(true);
+        if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+        const ctx = ensureAudioCtx();
+        if (ctx && masterGain) {
+          stopBufferSources();
+          const beginAt = () => {
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.08, destVol * 0.8), now);
+            masterGain.gain.linearRampToValueAtTime(destVol, now + durSec);
+            scheduleBufferCycle(now + 0.005, false, loopGen);
+          };
+          if (ctx.state === "running") {
+            beginAt();
+          } else {
+            ctx.resume().then(() => {
+              if (isPlaying && !useSynthFallback) beginAt();
+            }).catch(() => {
+              pendingPlayOnGesture = true;
+            });
+          }
+        }
+      } else if (!useSynthFallback && activeDeck) {
+        if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+        seekDeckToOffset(activeDeck);
+        if (activeDeck.paused) {
+          activeDeck.volume = destVol;
+          const playPromise = activeDeck.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+              pendingPlayOnGesture = true;
+            });
+          }
+        } else {
+          fadeHtmlDeck(activeDeck, destVol, durSec);
+        }
+        startHtmlLoopMonitor();
+      } else {
+        startSynth(destVol, durSec);
+      }
+      syncButton();
+    }
+
+    function swellTo(ratio = 1.0, durSec = fadeSec) {
+      if (!cfg.enabled) return;
+      const destVol = Math.max(0.02, targetVol * ratio);
+      currentHtmlVol = destVol;
+      if (!isPlaying) {
+        start(ratio, Math.min(durSec, 0.25));
+        return;
+      }
+      if (!useSynthFallback && decodedBuffer && audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(destVol, now + durSec);
+      } else if (!useSynthFallback && activeDeck) {
+        fadeHtmlDeck(activeDeck, destVol, durSec);
+      } else if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(destVol, now + durSec);
+      }
+    }
+
+    function stop(immediate = false) {
+      isPlaying = false;
+      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+      stopBufferSources();
+      if (masterGain && audioCtx) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + (immediate ? 0.06 : 0.28));
+      }
+      pauseAllDecks(immediate);
+      syncButton();
+    }
+
+    if (cfg.src && deckA) {
+      deckA.src = cfg.src;
+      deckA.addEventListener("loadedmetadata", () => {
+        if (!isPlaying) seekDeckToOffset(deckA);
+      });
+      deckA.addEventListener("error", () => {
+        if (!useSynthFallback && !decodedBuffer) {
+          useSynthFallback = true;
+          if (isPlaying) startSynth(targetVol, 0.8);
+        }
+      });
+      if (deckB) {
+        deckB.src = cfg.src;
+        deckB.addEventListener("loadedmetadata", () => seekDeckToOffset(deckB));
+      }
+      tryPreloadAndDecode();
+    }
+
+    if (musicToggleBtn) {
+      musicToggleBtn.addEventListener("click", () => {
+        if (isPlaying) {
+          userMuted = true;
+          stop(false);
+        } else {
+          userMuted = false;
+          start(1.0, 0.25);
+        }
+      });
+    }
+
+    syncButton();
+    return {
+      onFirstScratch() {
+        if (cfg.enabled && !userMuted && !isPlaying) {
+          start(0.82, 0.08);
+        }
+      },
+      ensureUnlocked() {
+        if (!cfg.enabled || userMuted || !isPlaying) return;
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        if (pendingPlayOnGesture && !useSynthFallback && activeDeck && activeDeck.paused && !decodedBuffer) {
+          pendingPlayOnGesture = false;
+          activeDeck.volume = currentHtmlVol;
+          activeDeck.play().catch(() => {
+            pendingPlayOnGesture = true;
+          });
+        }
+      },
+      onReveal() {
+        if (cfg.enabled && !userMuted) {
+          this.ensureUnlocked();
+          swellTo(0.9, 0.9);
+        }
+      },
+      onDetailsOpen(durSec) {
+        if (cfg.enabled && !userMuted) {
+          this.ensureUnlocked();
+          swellTo(1.0, Math.max(0.8, durSec || fadeSec));
+        }
+      },
+      reset() {
+        userMuted = false;
+        pendingPlayOnGesture = false;
+        stop(true);
+      }
+    };
+  })();
 
   // Initial Setup
   initPetals();

@@ -1112,6 +1112,77 @@ body {
   transform: translateY(-1px);
 }
 
+/* ==========================================================================
+   Floating Background Music Toggle Pill
+   ========================================================================== */
+.music-toggle-btn {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 252, 249, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-berry);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(58, 28, 40, 0.1);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.music-toggle-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.music-toggle-btn[hidden] {
+  display: none;
+}
+
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 12px;
+  height: 12px;
+}
+
+.music-eq-bar {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink-rose);
+  transform-origin: bottom center;
+  animation: musicEqBar 0.9s ease-in-out infinite;
+}
+
+.music-eq-bar:nth-child(2) {
+  background: var(--accent-gold);
+  animation-delay: 0.2s;
+}
+
+.music-eq-bar:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.music-toggle-btn.is-paused .music-eq-bar {
+  animation: none;
+  transform: scaleY(0.35);
+}
+
+@keyframes musicEqBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
 /* Staggered reveal inside invitation */
 .reveal-item {
   opacity: 0;
@@ -1183,7 +1254,8 @@ body {
   .postcard-hint span,
   .bg-single-panel img,
   .bg-couple-layer img,
-  .petal {
+  .petal,
+  .music-eq-bar {
     animation: none !important;
   }
 }
