@@ -44,7 +44,6 @@ window.INVITATION_CONFIG = {
     src: "audio/until-i-found-you.mp3",
     volume: 0.62,
     fadeInSeconds: 1.5,
-    startOffsetSeconds: 0,
-    loopCrossfadeSeconds: 1.6
+    startOffsetSeconds: 0
   }
 };
